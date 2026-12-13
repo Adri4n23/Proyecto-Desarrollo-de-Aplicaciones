@@ -1,4 +1,4 @@
-# NexusReal — Plataforma Web de Gestión y Búsqueda Inmobiliaria (Módulo I)
+# NexusReal — Plataforma Web de Gestión y Búsqueda Inmobiliaria
 
 ## Descripción del Proyecto
 * **Problema:** Los asesores inmobiliarios suelen gestionar y buscar propiedades a través de múltiples grupos y chats de WhatsApp, lo que genera pérdida de tiempo, información desactualizada y dificultad para filtrar inmuebles según las necesidades reales de un cliente.
@@ -23,7 +23,7 @@ Para el desarrollo de este proyecto, se ha implementado la metodología de desar
 3. **Diseño de Software / Arquitectura (Software Design):**
    Se seleccionó el stack tecnológico (**Python**, **Django**, **Docker**, **Vite.js** y **GitHub**) y se definieron los componentes principales: el backend en Django para la lógica de negocio y persistencia, el frontend estructurado con Vite.js y plantillas dinámicas (`templates`) según el rol activo, y la contenerización mediante Docker para garantizar un entorno reproducible.
 4. **Diseño de Módulos (Module Design):**
-   Se detalló la lógica interna de cada aplicación del proyecto (`core` y `usuarios`), definiendo los modelos de datos para perfiles de usuario, roles y propiedades, así como las vistas y reglas de permisos necesarias para la ejecución de cada tarea.
+   Se detalló la lógica interna de las aplicaciones del proyecto (`core`, `usuarios` e `inmuebles`), definiendo los modelos de datos para perfiles de usuario, roles y propiedades, así como las vistas y reglas de permisos necesarias para la ejecución de cada tarea.
 
 **Punto de Inflexión → Codificación (Coding):** Una vez completadas y validadas las etapas de diseño anteriores, se procede a la **Codificación**, iniciando la construcción real del código fuente mediante la configuración del entorno Docker, la creación del proyecto y aplicaciones en Django, el módulo de autenticación, la configuración de Django Admin y las plantillas diferenciadas por rol.
 
@@ -33,7 +33,8 @@ Para el desarrollo de este proyecto, se ha implementado la metodología de desar
 * **Stack:** Python, Django, Vite.js, Docker y GitHub.
 * **Módulos principales:**
   * `usuarios/`: Registro, inicio de sesión, gestión de roles y configuración en Django Admin.
-  * `core/`: Vistas principales, lógica del sistema y enrutamiento por nivel de privilegio.
+  * `inmuebles/`: Catálogo inmobiliario y API REST para consultar y gestionar propiedades.
+  * `core/`: Configuración del proyecto Django (`settings.py`, `urls.py`, `asgi.py` y `wsgi.py`) y enrutamiento global.
   * `templates/`: Plantillas HTML adaptadas para Administrador, Gestor, Usuario y Visitante.
   * `frontend/`: Base de interfaz con Vite.js.
 * **Ejecución con Docker:**
@@ -56,3 +57,16 @@ inmuebles) o **Administrador**.
 
 Instala las dependencias con `pip install -r requirements.txt` y crea/aplica
 migraciones con `python manage.py makemigrations` y `python manage.py migrate`.
+
+### Frontend Vite
+
+Con Django en el puerto `8000`, inicia el frontend desde `frontend/`:
+
+```bash
+npm install
+npm run dev
+```
+
+Vite reenvía las peticiones `/api/` a `http://127.0.0.1:8000` en desarrollo.
+Para otro entorno, copia `frontend/.env.example` a `frontend/.env.local` y
+configura `VITE_API_URL` con la URL base de la API.
