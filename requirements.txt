@@ -1,2 +1,6 @@
-# Dependencias principales del proyecto Backend
-Django>=5.0,<6.0
+# Dependencias del backend fijadas para instalaciones reproducibles.
+Django==5.2.20
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.9.0
+drf-spectacular==0.30.0

@@ -39,3 +39,20 @@ Para el desarrollo de este proyecto, se ha implementado la metodología de desar
 * **Ejecución con Docker:**
   ```bash
   docker-compose up --build
+  ```
+
+## API REST
+
+La API del catálogo está disponible en `/api/inmuebles/`. La consulta del
+catálogo es pública y muestra inmuebles disponibles; crear, actualizar o borrar
+requiere un usuario con rol **Gestor** (solo puede modificar sus propios
+inmuebles) o **Administrador**.
+
+* `POST /api/token/` y `POST /api/token/refresh/`: obtener y renovar tokens JWT.
+* `GET /api/docs/`: documentación interactiva Swagger; el esquema OpenAPI está
+  en `/api/schema/`.
+* La lista acepta filtros `tipo`, `operacion`, `estado`, `ciudad`, `precio_min`,
+  `precio_max` y `habitaciones`, búsqueda con `search` y orden con `ordering`.
+
+Instala las dependencias con `pip install -r requirements.txt` y crea/aplica
+migraciones con `python manage.py makemigrations` y `python manage.py migrate`.
